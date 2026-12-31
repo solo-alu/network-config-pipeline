@@ -1,0 +1,847 @@
+annotations: []
+smart_annotations: []
+nodes:
+- boot_disk_size: null
+  configuration:
+  - name: default
+    content: System Bridge
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n0
+  image_definition: null
+  label: ext-conn
+  node_definition: external_connector
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -400
+  y: -400
+  interfaces:
+  - id: i0
+    label: port
+    mac_address: null
+    type: physical
+    slot: 0
+- boot_disk_size: null
+  configuration: []
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n1
+  image_definition: null
+  label: mgmt-sw
+  node_definition: unmanaged_switch
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -400
+  y: -240
+  interfaces:
+  - id: i0
+    label: port0
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i1
+    label: port1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i2
+    label: port2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i3
+    label: port3
+    mac_address: null
+    type: physical
+    slot: 3
+  - id: i4
+    label: port4
+    mac_address: null
+    type: physical
+    slot: 4
+  - id: i5
+    label: port5
+    mac_address: null
+    type: physical
+    slot: 5
+  - id: i6
+    label: port6
+    mac_address: null
+    type: physical
+    slot: 6
+  - id: i7
+    label: port7
+    mac_address: null
+    type: physical
+    slot: 7
+- boot_disk_size: null
+  configuration:
+  - name: ios_config.txt
+    content: |
+      Building configuration...
+
+      Current configuration : 4335 bytes
+      !
+      ! Last configuration change at 22:26:01 UTC Tue Dec 29 2026
+      !
+      version 26.2
+      service timestamps debug datetime msec year
+      service timestamps log datetime msec year
+      !
+      hostname r1
+      !
+      boot-start-marker
+      boot-end-marker
+      !
+      !
+      no logging console
+      no aaa new-model
+      !
+      !
+      !
+      !
+      ip cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      ip domain name solo.com
+      login on-success log
+      no ipv6 cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      memory free low-watermark processor 79351
+      !
+      !
+      spanning-tree mode rapid-pvst
+      !
+      enable secret 9 <REDACTED>
+      !
+      username solo privilege 15 secret 9 <REDACTED>
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      interface Ethernet0/0
+       no ip address
+       shutdown
+      !
+      interface Ethernet0/1
+       no ip address
+       shutdown
+      !
+      interface Ethernet0/2
+       no ip address
+       shutdown
+      !
+      interface Ethernet0/3
+       ip address 172.20.112.31 255.255.240.0
+      !
+      ip forward-protocol nd
+      ip forward-protocol udp
+      ip forward-protocol udp tftp
+      !
+      ip telnet tos C0
+      ip telnet comport enable
+      ip telnet comport flow level 16
+      ip telnet comport receive window 4128
+      ip telnet comport disconnect delay 0
+      !
+      ip ftp passive
+      no ip http server
+      ip http secure-server
+      ip tftp arp-glean
+      ip tftp blocksize 512
+      ip ssh bulk-mode 131072
+      ip ssh stricthostkeycheck accept-new
+      ip rcmd domain-lookup
+      no logging btrace
+      !
+      !
+      !
+      control-plane
+      !
+      !
+      !
+      line con 0
+       exec-timeout 0 0
+       activation-character 13
+       logging synchronous
+      line aux 0
+       activation-character 13
+      line vty 0 4
+       exec-timeout 0 0
+       activation-character 13
+       login local
+       transport input ssh
+      !
+      !
+      !
+      !
+      end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n2
+  image_definition: null
+  label: r1
+  node_definition: iol-xe
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -560
+  y: -80
+  interfaces:
+  - id: i0
+    label: Loopback0
+    mac_address: null
+    type: loopback
+  - id: i1
+    label: Ethernet0/0
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i2
+    label: Ethernet0/1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i3
+    label: Ethernet0/2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i4
+    label: Ethernet0/3
+    mac_address: null
+    type: physical
+    slot: 3
+- boot_disk_size: null
+  configuration:
+  - name: ios_config.txt
+    content: |
+      Building configuration...
+
+      Current configuration : 4335 bytes
+      !
+      ! Last configuration change at 22:26:00 UTC Tue Dec 29 2026
+      !
+      version 26.2
+      service timestamps debug datetime msec year
+      service timestamps log datetime msec year
+      !
+      hostname r2
+      !
+      boot-start-marker
+      boot-end-marker
+      !
+      !
+      no logging console
+      no aaa new-model
+      !
+      !
+      !
+      !
+      ip cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      ip domain name solo.com
+      login on-success log
+      no ipv6 cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      memory free low-watermark processor 79351
+      !
+      !
+      spanning-tree mode rapid-pvst
+      !
+      enable secret 9 <REDACTED>
+      !
+      username solo privilege 15 secret 9 <REDACTED>
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      interface Ethernet0/0
+       no ip address
+       shutdown
+      !
+      interface Ethernet0/1
+       no ip address
+       shutdown
+      !
+      interface Ethernet0/2
+       no ip address
+       shutdown
+      !
+      interface Ethernet0/3
+       ip address 172.20.112.32 255.255.240.0
+      !
+      ip forward-protocol nd
+      ip forward-protocol udp
+      ip forward-protocol udp tftp
+      !
+      ip telnet tos C0
+      ip telnet comport enable
+      ip telnet comport flow level 16
+      ip telnet comport receive window 4128
+      ip telnet comport disconnect delay 0
+      !
+      ip ftp passive
+      no ip http server
+      ip http secure-server
+      ip tftp arp-glean
+      ip tftp blocksize 512
+      ip ssh bulk-mode 131072
+      ip ssh stricthostkeycheck accept-new
+      ip rcmd domain-lookup
+      no logging btrace
+      !
+      !
+      !
+      control-plane
+      !
+      !
+      !
+      line con 0
+       exec-timeout 0 0
+       activation-character 13
+       logging synchronous
+      line aux 0
+       activation-character 13
+      line vty 0 4
+       exec-timeout 0 0
+       activation-character 13
+       login local
+       transport input ssh
+      !
+      !
+      !
+      !
+      end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n3
+  image_definition: null
+  label: r2
+  node_definition: iol-xe
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -200
+  y: -80
+  interfaces:
+  - id: i0
+    label: Loopback0
+    mac_address: null
+    type: loopback
+  - id: i1
+    label: Ethernet0/0
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i2
+    label: Ethernet0/1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i3
+    label: Ethernet0/2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i4
+    label: Ethernet0/3
+    mac_address: null
+    type: physical
+    slot: 3
+- boot_disk_size: null
+  configuration:
+  - name: ios_config.txt
+    content: |
+      Building configuration...
+
+      Current configuration : 4358 bytes
+      !
+      ! Last configuration change at 22:26:00 UTC Tue Dec 29 2026 by solo
+      !
+      version 26.2
+      service timestamps debug datetime msec year
+      service timestamps log datetime msec year
+      !
+      hostname sw1
+      !
+      boot-start-marker
+      boot-end-marker
+      !
+      !
+      no logging console
+      no aaa new-model
+      !
+      !
+      !
+      !
+      ip cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      ip audit notify log
+      ip audit po max-events 100
+      ip domain name solo.com
+      login on-success log
+      no ipv6 cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      memory free low-watermark processor 78653
+      !
+      !
+      spanning-tree mode rapid-pvst
+      spanning-tree extend system-id
+      enable secret 9 <REDACTED>
+      !
+      username solo privilege 15 secret 9 <REDACTED>
+      !
+      vlan internal allocation policy ascending
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      interface Ethernet0/0
+      !
+      interface Ethernet0/1
+      !
+      interface Ethernet0/2
+      !
+      interface Ethernet0/3
+       switchport access vlan 99
+       switchport mode access
+      !
+      interface Vlan99
+       ip address 172.20.112.11 255.255.240.0
+      !
+      ip forward-protocol nd
+      ip forward-protocol udp
+      ip forward-protocol udp tftp
+      !
+      !
+      ip ftp passive
+      ip telnet tos C0
+      ip telnet comport enable
+      ip telnet comport flow level 16
+      ip telnet comport receive window 4128
+      ip telnet comport disconnect delay 0
+      no ip http server
+      ip http secure-server
+      ip tftp arp-glean
+      ip tftp blocksize 512
+      ip ssh bulk-mode 131072
+      ip ssh stricthostkeycheck accept-new
+      !
+      ip rcmd domain-lookup
+      no logging btrace
+      !
+      !
+      !
+      control-plane
+      !
+      !
+      !
+      line con 0
+       exec-timeout 0 0
+       logging synchronous
+       login local
+      line aux 0
+      line vty 0 4
+       exec-timeout 0 0
+       login local
+       transport input ssh
+      !
+      !
+      end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n4
+  image_definition: null
+  label: sw1
+  node_definition: ioll2-xe
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -560
+  y: 80
+  interfaces:
+  - id: i0
+    label: Loopback0
+    mac_address: null
+    type: loopback
+  - id: i1
+    label: Ethernet0/0
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i2
+    label: Ethernet0/1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i3
+    label: Ethernet0/2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i4
+    label: Ethernet0/3
+    mac_address: null
+    type: physical
+    slot: 3
+- boot_disk_size: null
+  configuration:
+  - name: ios_config.txt
+    content: |
+      Building configuration...
+
+      Current configuration : 4337 bytes
+      !
+      ! Last configuration change at 22:26:00 UTC Tue Dec 29 2026
+      !
+      version 26.2
+      service timestamps debug datetime msec year
+      service timestamps log datetime msec year
+      !
+      hostname sw2
+      !
+      boot-start-marker
+      boot-end-marker
+      !
+      !
+      no logging console
+      no aaa new-model
+      !
+      !
+      !
+      !
+      ip cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      ip audit notify log
+      ip audit po max-events 100
+      ip domain name solo.com
+      login on-success log
+      no ipv6 cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      memory free low-watermark processor 78653
+      !
+      !
+      spanning-tree mode rapid-pvst
+      spanning-tree extend system-id
+      enable secret 9 <REDACTED>
+      !
+      username solo privilege 15 secret 9 <REDACTED>
+      !
+      vlan internal allocation policy ascending
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      interface Ethernet0/0
+      !
+      interface Ethernet0/1
+      !
+      interface Ethernet0/2
+      !
+      interface Ethernet0/3
+       switchport access vlan 99
+       switchport mode access
+      !
+      interface Vlan99
+       ip address 172.20.112.12 255.255.240.0
+      !
+      ip forward-protocol nd
+      ip forward-protocol udp
+      ip forward-protocol udp tftp
+      !
+      !
+      ip ftp passive
+      ip telnet tos C0
+      ip telnet comport enable
+      ip telnet comport flow level 16
+      ip telnet comport receive window 4128
+      ip telnet comport disconnect delay 0
+      no ip http server
+      ip http secure-server
+      ip tftp arp-glean
+      ip tftp blocksize 512
+      ip ssh bulk-mode 131072
+      ip ssh stricthostkeycheck accept-new
+      !
+      ip rcmd domain-lookup
+      no logging btrace
+      !
+      !
+      !
+      control-plane
+      !
+      !
+      !
+      line con 0
+       exec-timeout 0 0
+       logging synchronous
+      line aux 0
+      line vty 0 4
+       exec-timeout 0 0
+       login local
+       transport input ssh
+      !
+      !
+      end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n5
+  image_definition: null
+  label: sw2
+  node_definition: ioll2-xe
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -200
+  y: 80
+  interfaces:
+  - id: i0
+    label: Loopback0
+    mac_address: null
+    type: loopback
+  - id: i1
+    label: Ethernet0/0
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i2
+    label: Ethernet0/1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i3
+    label: Ethernet0/2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i4
+    label: Ethernet0/3
+    mac_address: null
+    type: physical
+    slot: 3
+links:
+- id: l0
+  n1: n0
+  n2: n1
+  i1: i0
+  i2: i0
+  conditioning: {}
+  label: ext-conn-0-port<->unmanaged-switch-0-port0
+- id: l1
+  n1: n2
+  n2: n4
+  i1: i2
+  i2: i1
+  conditioning: {}
+  label: iol-0-Ethernet0/1<->iol-l2-0-Ethernet0/0
+- id: l2
+  n1: n3
+  n2: n5
+  i1: i2
+  i2: i1
+  conditioning: {}
+  label: iol-1-Ethernet0/1<->iol-l2-1-Ethernet0/0
+- id: l3
+  n1: n4
+  n2: n5
+  i1: i2
+  i2: i2
+  conditioning: {}
+  label: iol-l2-0-Ethernet0/1<->iol-l2-1-Ethernet0/1
+- id: l4
+  n1: n1
+  n2: n2
+  i1: i1
+  i2: i4
+  conditioning: {}
+  label: unmanaged-switch-0-port1<->iol-0-Ethernet0/3
+- id: l5
+  n1: n1
+  n2: n3
+  i1: i2
+  i2: i4
+  conditioning: {}
+  label: unmanaged-switch-0-port2<->iol-1-Ethernet0/3
+- id: l6
+  n1: n1
+  n2: n4
+  i1: i3
+  i2: i4
+  conditioning: {}
+  label: unmanaged-switch-0-port3<->iol-l2-0-Ethernet0/3
+- id: l7
+  n1: n1
+  n2: n5
+  i1: i4
+  i2: i4
+  conditioning: {}
+  label: unmanaged-switch-0-port4<->iol-l2-1-Ethernet0/3
+lab:
+  description: ''
+  notes: ''
+  title: enauto-core
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.2
