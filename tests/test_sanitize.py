@@ -27,6 +27,15 @@ CASES = [
     (" neighbor 10.1.1.2 password FAKEbgp", " neighbor 10.1.1.2 password <REDACTED>"),  # gitleaks:allow
     ("crypto isakmp key FAKEpsk address 0.0.0.0", "crypto isakmp key <REDACTED> address 0.0.0.0"),  # gitleaks:allow
     (" pre-shared-key local FAKEpsk", " pre-shared-key local <REDACTED>"),  # gitleaks:allow
+    ("crypto keyring KR\n pre-shared-key address 0.0.0.0 0.0.0.0 key FAKEpsk", "crypto keyring KR\n pre-shared-key address 0.0.0.0 0.0.0.0 key <REDACTED>"),  # gitleaks:allow
+    (" standby 1 authentication md5 key-string FAKEkey", " standby 1 authentication md5 key-string <REDACTED>"),  # gitleaks:allow
+    (" standby 1 authentication FAKEtext", " standby 1 authentication <REDACTED>"),  # gitleaks:allow
+    (" vrrp 1 authentication text FAKEtext", " vrrp 1 authentication text <REDACTED>"),  # gitleaks:allow
+    (" ppp chap password 0 FAKEchap", " ppp chap password 0 <REDACTED>"),  # gitleaks:allow
+    ("ntp authentication-key 1 md5 FAKEntp 7", "ntp authentication-key 1 md5 <REDACTED> 7"),  # gitleaks:allow
+    (" wpa-psk ascii 0 FAKEpsk", " wpa-psk ascii 0 <REDACTED>"),  # gitleaks:allow
+    ("snmp-server host 10.0.0.9 version 2c FAKEcomm", "snmp-server host 10.0.0.9 version 2c <REDACTED>"),  # gitleaks:allow
+    ("snmp-server host 10.0.0.9 FAKEcomm", "snmp-server host 10.0.0.9 <REDACTED>"),  # gitleaks:allow
     (
         "snmp-server user ops grp v3 auth sha FAKEauth priv aes 128 FAKEpriv",  # gitleaks:allow
         "snmp-server user ops grp v3 auth sha <REDACTED> priv aes 128 <REDACTED>",
@@ -41,7 +50,7 @@ def test_redacts_secret_and_keeps_rest_of_line(raw, expected):
 
 def test_leaves_non_secret_lines_alone():
     raw = (
-        "hostname r1\nservice password-encryption\nkey chain OSPF\n key 1\n"
+        "hostname r1\nservice password-encryption\npassword encryption aes\nkey chain OSPF\n key 1\n"
         "interface Ethernet0/3\n ip address 10.0.0.1 255.255.255.0\n"
     )
     assert sanitize(raw) == raw

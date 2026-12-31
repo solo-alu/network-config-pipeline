@@ -18,7 +18,7 @@ SECRET_PATTERNS = [
     re.compile(rf"^(\s*enable (?:algorithm-type \S+ )?(?:secret|password) {TYPE})(\S+)(.*)$"),
     re.compile(rf"^(\s*username \S+ .*?(?:secret|password) {TYPE})(\S+)(.*)$"),
     # line/console passwords and key-chain keys
-    re.compile(rf"^(\s*password {TYPE})(\S+)(.*)$"),
+    re.compile(rf"^(\s*password {TYPE})(?!encryption aes$)(\S+)(.*)$"),
     re.compile(rf"^(\s*key-string {TYPE})(\S+)(.*)$"),
     # SNMP community (keep RO/RW and ACL), SNMPv3 auth/priv keys
     re.compile(r"^(\s*snmp-server community )(\S+)(.*)$"),
@@ -34,7 +34,16 @@ SECRET_PATTERNS = [
     re.compile(rf"^(\s*ip ospf message-digest-key \d+ md5 {TYPE})(\S+)(.*)$"),
     re.compile(rf"^(\s*neighbor \S+ password {TYPE})(\S+)(.*)$"),
     re.compile(rf"^(\s*crypto isakmp key {TYPE})(\S+)(.*)$"),
+    re.compile(rf"^(\s*pre-shared-key address \S+(?: \S+)? key {TYPE})(\S+)(.*)$"),
     re.compile(rf"^(\s*pre-shared-key (?:local |remote )?{TYPE})(\S+)(.*)$"),
+    # HSRP/VRRP authentication, PPP CHAP/PAP, NTP keys, wireless PSK
+    re.compile(rf"^(\s*standby \d+ authentication (?:md5 key-string |text )?{TYPE})(\S+)(.*)$"),
+    re.compile(rf"^(\s*vrrp \d+ authentication (?:md5 key-string |text )?{TYPE})(\S+)(.*)$"),
+    re.compile(rf"^(\s*ppp (?:chap|pap) (?:password|sent-username \S+ password) {TYPE})(\S+)(.*)$"),
+    re.compile(rf"^(\s*ntp authentication-key \d+ md5 {TYPE})(\S+)(.*)$"),
+    re.compile(rf"^(\s*wpa-psk (?:ascii|hex) {TYPE})(\S+)(.*)$"),
+    # SNMP trap/inform host: community comes after the optional version
+    re.compile(r"^(\s*snmp-server host \S+ (?:(?:traps|informs) )?(?:version (?:1|2c|3 \S+) )?)(\S+)(.*)$"),
 ]
 # SNMPv3 privacy key comes after "priv <algo> [bits]"
 SNMP_PRIV = re.compile(r"(\spriv \S+ (?:\d+ )?)(\S+)")
@@ -46,7 +55,7 @@ DROP_LINE = re.compile(r"^\s*(license udi\b|mac-address\b|snmp-server (location|
 def sanitize_line(line: str) -> str:
     for pattern in SECRET_PATTERNS:
         m = pattern.match(line)
-        if m and m.group(2) != R:
+        if m:
             line = f"{m.group(1)}{R}{m.group(3)}"
             break
     if line.lstrip().startswith("snmp-server user"):
