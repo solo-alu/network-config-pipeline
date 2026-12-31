@@ -1,0 +1,21 @@
+# Secrets and local environment
+.env
+*.vault_pass*
+*.pem
+*.key
+id_rsa*
+
+# Raw device output never gets committed; only sanitized copies in configs/
+raw-configs/
+backups/
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+
+# OS metadata
+*:Zone.Identifier
+*Zone.Identifier
+Thumbs.db
+.DS_Store

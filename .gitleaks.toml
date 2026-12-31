@@ -1,0 +1,35 @@
+title = "network-config secrets"
+[extend]
+useDefault = true
+
+[[rules]]
+id = "cisco-enable-or-user-secret"
+description = "Cisco enable/username secret or password (any type)"
+regex = '''(?i)(?:enable\s+(?:secret|password)|username\s+\S+\s+(?:privilege\s+\d+\s+)?(?:secret|password))\s+(?:\d[ \t]+)?([^\s\[<]\S*)'''
+secretGroup = 1
+keywords = ["secret", "password"]
+
+[[rules]]
+id = "cisco-line-or-feature-password"
+description = "Cisco line/ftp/ospf/key-string/snmp community"
+regex = '''(?im)^[ \t]*(?:\S+\(config[^)]*\)#[ \t]*)?(?:password|key-string|ip ftp password|snmp-server community|pre-shared-key|tacacs-server key|radius-server key|crypto isakmp key|ip ospf message-digest-key \d+ md5|ip ospf authentication-key)[ \t]+(?:\d[ \t]+)?([^\s\[<]\S*)'''
+secretGroup = 1
+keywords = ["password", "key", "community"]
+
+[[rules]]
+id = "crypt-style-hash"
+description = "Crypt-style hash: IOS type 5/8/9, EOS sha512, Junos $6$ or $9$"
+regex = '''\$(?:1|5|6|8|9|14)\$[./A-Za-z0-9$]{8,}'''
+keywords = ["$1$", "$5$", "$6$", "$8$", "$9$", "$14$"]
+
+[[rules]]
+id = "generic-gui-credential-line"
+description = "Password: value in docs"
+regex = '''(?im)^[ \t]*password:[ \t]+([^\s\[<]\S+)'''
+secretGroup = 1
+keywords = ["password"]
+
+[allowlist]
+description = "redaction placeholders"
+regexTarget = "line"
+regexes = ['''service password-encryption''', '''<REDACTED>''']
