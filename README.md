@@ -56,7 +56,7 @@ Dotted lines carry management traffic only; solid lines are lab links. Each devi
 |---|---|
 | `labs/cml/` | CML topology export, with sanitized day-0 configs |
 | `configs/` | Sanitized running configs, one file per device |
-| `scripts/sanitize.py` | Removes secrets, certificate blocks, serials, MACs and SNMP location/contact from IOS configs |
+| `scripts/sanitize.py` | Redacts common IOS secret formats (enable, user, line, SNMP, AAA, routing-protocol, FHRP, NTP, IKE and wireless keys) and removes certificate blocks, serials, MACs and SNMP location/contact |
 | `tests/` | pytest tests for the sanitizer and a check that every committed config is sanitized |
 | `docs/stages/` | One write-up per stage: what I built, decisions, what broke, how I verified it |
 | `docs/adr/` | Short decision records |
